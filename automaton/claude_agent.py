@@ -1,4 +1,4 @@
-#!/usr/env/python3
+#!/usr/bin/env python3
 """
 Autonomous Claude Agent for Auto-Submitting to SolFoundry T1 Bounties.
 Scans GitHub for open T1 bounties, evaluates capabilities, implements solutions,
@@ -22,7 +22,7 @@ class ClaudeBountyAgent:
     def __init__(self, token: str = None):
         self.token = token or os.environ.get("GITHUB_TOKEN")
         self.headers = {
-            "Accept": "vnd.github+json",
+            "Accept": "application/vnd.github+json",
             "Authorization": f"Bearer {self.token}" if self.token else ""
         }
 
