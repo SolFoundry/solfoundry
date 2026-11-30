@@ -40,6 +40,8 @@ def scrape_repo(repo):
                 print(f"[{tier}] #{issue['number']}: {issue['title']}")
     except urllib.error.HTTPError as e:
         print(f"GitHub API Error: {e.code} {e.reason}", file=sys.stderr)
+    except urllib.error.URLError as e:
+        print(f"GitHub Network Error: {e.reason}", file=sys.stderr)
 
 def main():
     parser = argparse.ArgumentParser(description="GitHub Issue Scraper for Foundry Bounties")
