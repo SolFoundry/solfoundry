@@ -20,8 +20,8 @@ SolFoundry is an open-source platform where developers can earn rewards by contr
 ## Step 2: Fork the Repository
 1. Click "Fork" on the bounty page
 2. Clone your fork:
-```bash
-git clone https://github.com/your-username/solfoundry.git
+
+git clone https://github.com/SolFoundry/solfoundry.git
 cd solfoundry
 ```
 
