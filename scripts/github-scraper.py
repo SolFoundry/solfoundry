@@ -45,7 +45,7 @@ def scrape_repo(repo):
 
 def main():
     parser = argparse.ArgumentParser(description="GitHub Issue Scraper for Foundry Bounties")
-    subparsers = parser.add_subparsers(dest="command")
+    subparsers = parser.add_subparsers(dest="command", required=True)
     
     scrape_parser = subparsers.add_parser("scrape", help="Scan repos")
     scrape_parser.add_argument("--repo", default="SolFoundry/solfoundry", help="Repository to scan")
@@ -61,8 +61,6 @@ def main():
         print("Starting webhook server on port 8080...")
     elif args.command == "list":
         print("Listing active scraper jobs and configured repositories...")
-    else:
-        parser.print_help()
 
 if __name__ == "__main__":
     main()
