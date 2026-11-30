@@ -29,7 +29,7 @@ class ClaudeBountyAgent:
     def fetch_t1_bounties(self):
         """Fetch open issues labeled as Tier-1 or T1 bounties."""
         url = f"{GITHUB_API_URL}/repos/{REPO_OWNER}/{REPO_NAME}/issues"
-        params = {"state": "open", "labels": ["Tier-1"], "per_page": 50}
+        params = {"state": "open", "labels": "Tier-1", "per_page": 50}
         response = requests.get(url, headers=self.headers, params=params)
         if response.status_code != 200:
             logger.error(f"Failed to fetch bounties: {response.text}")
