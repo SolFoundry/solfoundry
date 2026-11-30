@@ -23,8 +23,9 @@ class ClaudeBountyAgent:
         self.token = token or os.environ.get("GITHUB_TOKEN")
         self.headers = {
             "Accept": "application/vnd.github+json",
-            "Authorization": f"Bearer {self.token}" if self.token else ""
         }
+        if self.token:
+            self.headers["Authorization"] = f"Bearer {self.token}"
 
     def fetch_t1_bounties(self):
         """Fetch open issues labeled as Tier-1 or T1 bounties."""
