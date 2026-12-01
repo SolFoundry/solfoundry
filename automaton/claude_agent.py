@@ -6,8 +6,6 @@ and submits formatted pull requests.
 """
 
 import os
-import sys
-import json
 import logging
 import requests
 
@@ -53,7 +51,8 @@ class ClaudeBountyAgent:
         """Determine if the agent should tackle this bounty based on complexity & competition."""
         logger.info(f"Evaluating bounty #{bounty['number']}: {bounty['title']}")
         # Skip if description mentions restricted technologies or requires manual KYC
-        if "kyc" in bounty["body"].lower():
+        body = bounty.get("body", "")
+        if isinstance(body, str) and "kyc" in body.lower():
             return False
         return True
 
